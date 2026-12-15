@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M. Akshaya | Cloud & DevOps Engineer</title>
+<meta name="claude:search" content="Personal portfolio of M. Akshaya, an entry-level Cloud and DevOps engineer. It shows an about section, skills, three CI/CD and Kubernetes deployment projects on AWS with links to GitHub, education and contact details. Clean, light and dark themed single-page resume site.">
+<meta name="description" content="Portfolio of M. Akshaya, BCA graduate and GUVI-trained Cloud and DevOps fresher. AWS, Docker, Kubernetes, Jenkins, Terraform, CI/CD and monitoring projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F8FB; --surface:#FFFFFF; --ink:#0E1A2B; --muted:#4A5A70; --line:#D9E0EA;
+  --accent:#0A6C94; --accent-ink:#FFFFFF; --chip:#E6EEF6; --hero:#0E1A2B; --hero-ink:#F2F6FA; --hero-muted:#A9B8CC; --hero-line:#2B3C55; --hero-accent:#5CC8F0;
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1320; --surface:#121D2E; --ink:#EAF0F7; --muted:#9FB0C6; --line:#25344A;
+    --accent:#5CC8F0; --accent-ink:#06202C; --chip:#1A2A41; --hero:#07101C; --hero-line:#22344D;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1320; --surface:#121D2E; --ink:#EAF0F7; --muted:#9FB0C6; --line:#25344A;
+  --accent:#5CC8F0; --accent-ink:#06202C; --chip:#1A2A41; --hero:#07101C; --hero-line:#22344D;
+  color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;z-index:30}
+.skip:focus{left:8px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
+.nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;overflow-x:auto}
+.nav li a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:500;font-size:15px;white-space:nowrap}
+.nav li a:hover{color:var(--ink);background:var(--chip)}
+
+.hero{background:var(--hero);color:var(--hero-ink);padding:88px 0 72px}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0 0 12px}
+.hero .role{font-size:1.25rem;color:var(--hero-accent);font-weight:600;margin:0 0 20px}
+.hero p.lead{max-width:62ch;color:var(--hero-muted);font-size:1.1rem;margin:0 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:56px}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1.5px solid var(--hero-line);color:var(--hero-ink);font-size:15px}
+.btn:hover{border-color:var(--hero-accent)}
+.btn.primary{background:var(--hero-accent);border-color:var(--hero-accent);color:#06202C}
+.btn.primary:hover{filter:brightness(1.07)}
+
+.pipe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--hero-line);border-radius:14px;overflow:hidden}
+.pipe li{padding:18px 16px;border-right:1px solid var(--hero-line);position:relative}
+.pipe li:last-child{border-right:0}
+.pipe b{display:block;font-size:1rem;margin-bottom:2px}
+.pipe span{display:block;font-size:.85rem;color:var(--hero-muted);line-height:1.4}
+.pipe li::after{content:"";position:absolute;right:-1px;top:50%;width:10px;height:10px;background:var(--hero);border-top:1px solid var(--hero-accent);border-right:1px solid var(--hero-accent);transform:translate(50%,-50%) rotate(45deg)}
+.pipe li:last-child::after{display:none}
+
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.025em;line-height:1.15;margin:0 0 28px;font-weight:800}
+.about p{max-width:68ch;color:var(--muted);margin:0 0 16px}
+.about p:first-of-type{color:var(--ink);font-size:1.1rem}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.group h3{font-size:1rem;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--chip);padding:5px 12px;border-radius:999px;font-size:.88rem;font-weight:500}
+
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:32px;margin-bottom:24px}
+.proj h3{font-size:1.4rem;letter-spacing:-.015em;margin:0 0 12px;line-height:1.25}
+.proj > p{max-width:70ch;color:var(--muted);margin:0 0 22px}
+.proj h4{font-size:.9rem;margin:0 0 10px;color:var(--muted);font-weight:600}
+.flow{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;counter-reset:s}
+.flow li{counter-increment:s;font-size:.9rem;font-weight:500;padding:4px 0}
+.flow li+li::before{content:"\2192";color:var(--accent);margin:0 10px;font-weight:600}
+.proj .chips{margin-bottom:26px}
+.branch{display:inline-block;font-size:.82rem;font-weight:600;background:var(--chip);color:var(--accent);padding:3px 10px;border-radius:6px;margin-bottom:12px}
+.link{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:10px 18px;border-radius:9px;font-weight:600;text-decoration:none;font-size:.95rem}
+.link:hover{filter:brightness(1.1)}
+
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.edu article{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px}
+.edu h3{margin:0 0 4px;font-size:1.15rem}
+.edu .when{color:var(--accent);font-weight:600;font-size:.92rem;margin:0 0 10px}
+.edu p{margin:0;color:var(--muted)}
+
+.contact p.intro{max-width:60ch;color:var(--muted);margin:0 0 28px}
+.contact dl{display:grid;grid-template-columns:110px 1fr;gap:12px 16px;margin:0 0 32px}
+.contact dt{font-weight:600;color:var(--muted)}
+.contact dd{margin:0;overflow-wrap:anywhere}
+.contact .btn{border-color:var(--line);color:var(--ink)}
+.contact .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.contact .btns{margin-bottom:0}
+
+footer{background:var(--surface);border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:820px){
+  .pipe{grid-template-columns:1fr}
+  .pipe li{border-right:0;border-bottom:1px solid var(--hero-line)}
+  .pipe li:last-child{border-bottom:0}
+  .pipe li::after{display:none}
+  .hero{padding:56px 0 48px}
+  section{padding:56px 0}
+  .proj{padding:22px}
+}
+@media (max-width:560px){
+  .contact dl{grid-template-columns:1fr;gap:2px}
+  .contact dd{margin-bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">M. Akshaya</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <h1>M. Akshaya</h1>
+    <p class="role">Cloud &amp; DevOps Engineer</p>
+    <p class="lead">BCA graduate and GUVI-trained DevOps fresher. I build automated deployment pipelines on AWS with Docker, Kubernetes, Jenkins, GitHub Actions and Terraform, and add monitoring to see how every release is performing.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="https://github.com/Akshaya33-Devops" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/akshaya-m-cloud" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="mailto:akshayamani33@gmail.com">Email me</a>
+    </div>
+    <ol class="pipe" aria-label="Typical delivery pipeline">
+      <li><b>Push code</b><span>GitHub</span></li>
+      <li><b>Build and test</b><span>Jenkins or GitHub Actions</span></li>
+      <li><b>Package</b><span>Docker image in a registry</span></li>
+      <li><b>Deploy</b><span>AWS EC2 or Amazon EKS</span></li>
+      <li><b>Monitor</b><span>Prometheus, Grafana, CloudWatch</span></li>
+    </ol>
+  </div>
+</div>
+
+<section id="about" class="about"><div class="wrap">
+  <h2>About me</h2>
+  <p>I am a BCA graduate and GUVI-trained DevOps fresher interested in cloud infrastructure, CI/CD automation, containerization, Kubernetes, infrastructure as code and monitoring.</p>
+  <p>Through hands-on projects, I have practised deploying applications on AWS and building automated deployment workflows.</p>
+  <p>I am looking for an entry-level role in Cloud Engineering, DevOps, Cloud Operations or Cloud Support where I can apply my skills and keep learning.</p>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Technical skills</h2>
+  <div class="skills">
+    <div class="group"><h3>Cloud</h3><ul class="chips"><li>Cloud Computing</li><li>AWS</li><li>Computer Networking</li></ul></div>
+    <div class="group"><h3>DevOps tools</h3><ul class="chips"><li>Git and GitHub</li><li>Docker</li><li>Jenkins</li><li>Kubernetes</li><li>Terraform</li><li>CI/CD Pipelines</li><li>Maven</li><li>Nginx</li></ul></div>
+    <div class="group"><h3>Operating systems and scripting</h3><ul class="chips"><li>Linux</li><li>Python</li><li>Bash Scripting</li></ul></div>
+    <div class="group"><h3>Monitoring</h3><ul class="chips"><li>Prometheus</li><li>Grafana</li></ul></div>
+    <div class="group"><h3>Working style</h3><ul class="chips"><li>Troubleshooting</li><li>Problem-Solving</li></ul></div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+
+  <article class="proj">
+    <span class="branch">Dev branch</span>
+    <h3>Automated React Deployment System</h3>
+    <p>A CI/CD pipeline that deploys a React application to AWS EC2. A GitHub webhook triggers Jenkins, which builds a Docker image and pushes it to Docker Hub. The image then runs on EC2 in a container where Nginx serves the app. Node Exporter, Prometheus and Grafana monitor the server, and Bash health-check scripts verify that each deployment is working.</p>
+    <h4>Workflow</h4>
+    <ol class="flow"><li>GitHub</li><li>Webhook</li><li>Jenkins</li><li>Docker Hub</li><li>AWS EC2</li><li>Nginx container</li><li>Grafana dashboards</li></ol>
+    <h4>Tools used</h4>
+    <ul class="chips"><li>GitHub</li><li>Jenkins</li><li>Docker</li><li>Docker Hub</li><li>AWS EC2</li><li>Nginx</li><li>Node Exporter</li><li>Prometheus</li><li>Grafana</li><li>Bash</li></ul>
+    <a class="link" href="https://github.com/Akshaya33-Devops/Automated-React-Deployment/tree/dev" target="_blank" rel="noopener">View on GitHub (dev branch)</a>
+  </article>
+
+  <article class="proj">
+    <h3>CloudNative App Deployment: Trendify</h3>
+    <p>A cloud-native deployment of the Trendify application. Terraform provisions the AWS infrastructure, Jenkins builds the Docker image and pushes it to Docker Hub, and the app runs on Amazon EKS with Nginx serving it. A Kubernetes LoadBalancer service exposes it, and Prometheus, Grafana, Alertmanager, Node Exporter and kube-state-metrics cover monitoring and alerting.</p>
+    <h4>Workflow</h4>
+    <ol class="flow"><li>GitHub</li><li>Jenkins</li><li>Docker Hub</li><li>Terraform provisions AWS</li><li>Amazon EKS</li><li>LoadBalancer service</li><li>Prometheus and Grafana</li></ol>
+    <h4>Tools used</h4>
+    <ul class="chips"><li>GitHub</li><li>Jenkins</li><li>Docker</li><li>Docker Hub</li><li>Terraform</li><li>Amazon EKS</li><li>Kubernetes</li><li>Nginx</li><li>Prometheus</li><li>Grafana</li><li>Alertmanager</li><li>Node Exporter</li><li>kube-state-metrics</li></ul>
+    <a class="link" href="https://github.com/Akshaya33-Devops/CloudNative-App-Deployment" target="_blank" rel="noopener">View on GitHub</a>
+  </article>
+
+  <article class="proj">
+    <h3>Brain Tasks App Deployment</h3>
+    <p>A containerized application deployed to Amazon EKS through a GitHub Actions pipeline. The pipeline builds the Docker image and stores it in Amazon ECR. A Kubernetes Horizontal Pod Autoscaler scales the app between 2 and 5 replicas at a 70% target, and Amazon CloudWatch Container Insights provides monitoring.</p>
+    <h4>Workflow</h4>
+    <ol class="flow"><li>GitHub</li><li>GitHub Actions</li><li>Docker build</li><li>Amazon ECR</li><li>Amazon EKS</li><li>HPA (2–5 replicas, 70%)</li><li>CloudWatch Container Insights</li></ol>
+    <h4>Tools used</h4>
+    <ul class="chips"><li>GitHub Actions</li><li>Docker</li><li>Amazon ECR</li><li>Amazon EKS</li><li>Kubernetes HPA</li><li>CloudWatch Container Insights</li></ul>
+    <a class="link" href="https://github.com/Akshaya33-Devops/BRAIN-TASKS-APP-DEPLOYMENT" target="_blank" rel="noopener">View on GitHub</a>
+  </article>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <h2>Education and training</h2>
+  <div class="edu">
+    <article><h3>Bachelor of Computer Applications (BCA)</h3><p class="when">2026</p><p>NPR Arts &amp; Science College, Madurai Kamaraj University<br>CGPA: 7.98</p></article>
+    <article><h3>GUVI DevOps Engineering Program</h3><p class="when">Completed September 2026</p><p>Hands-on training in AWS, Linux, Docker, Kubernetes, Jenkins, Terraform, CI/CD and monitoring.</p></article>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Let’s connect</h2>
+  <p class="intro">I am open to entry-level roles in Cloud Engineering, DevOps, Cloud Operations and Cloud Support. If you are hiring or would like to talk about my projects, I would be glad to hear from you.</p>
+  <dl>
+    <dt>Email</dt><dd><a href="mailto:akshayamani33@gmail.com">akshayamani33@gmail.com</a></dd>
+    <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/akshaya-m-cloud" target="_blank" rel="noopener">linkedin.com/in/akshaya-m-cloud</a></dd>
+    <dt>GitHub</dt><dd><a href="https://github.com/Akshaya33-Devops" target="_blank" rel="noopener">github.com/Akshaya33-Devops</a></dd>
+  </dl>
+  <div class="btns">
+    <a class="btn primary" href="mailto:akshayamani33@gmail.com">Send an email</a>
+    <a class="btn" href="https://linkedin.com/in/akshaya-m-cloud" target="_blank" rel="noopener">Connect on LinkedIn</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 M. Akshaya</span><span>Cloud &amp; DevOps Engineer</span></div></footer>
+</body>
+</html>
